@@ -1,0 +1,33 @@
+services:
+  api:
+    image: ntpd-lab04-api
+    build:
+      context: .
+      dockerfile: Dockerfile
+      network: host
+    container_name: ntpd_lab04_api
+    environment:
+      REDIS_HOST: 127.0.0.1
+      REDIS_PORT: 6379
+      REDIS_DB: 0
+      PREDICTION_COUNTER_KEY: ntpd_lab04:prediction_count
+    depends_on:
+      redis:
+        condition: service_healthy
+    network_mode: host
+
+  redis:
+    image: redis:7-alpine
+    container_name: ntpd_lab04_redis
+    command: ["redis-server", "--appendonly", "yes", "--bind", "127.0.0.1"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    network_mode: host
+
+volumes:
+  redis_data:

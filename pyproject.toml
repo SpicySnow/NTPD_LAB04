@@ -1,0 +1,14 @@
+[project]
+name = "ntpd-lab04"
+version = "0.1.0"
+description = "Laboratorium 04 - Docker i konteneryzacja modelu ML"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.138",
+    "numpy>=2.0",
+    "pydantic>=2.13",
+    "redis>=6.0",
+    "scikit-learn>=1.5",
+    "uvicorn[standard]>=0.49",
+]
